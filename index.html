@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager App | Ganesh Kumar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header>
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+  <span class="logo">&lt;TaskManager/&gt;</span>
+  <button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> Add Task</button>
+</header>
+
+<main>
+  <div class="top-bar">
+    <div><h1>📋 Task Manager</h1><p>Drag & drop tasks between columns • Data saved locally</p></div>
+    <div class="top-btn-group">
+      <button class="btn btn-outline" onclick="clearCompleted()"><i class="fas fa-trash"></i> Clear Done</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num stat-c-cyan" id="s-total">0</div><div class="stat-lbl">Total Tasks</div></div>
+    <div class="stat-card"><div class="stat-num stat-c-red" id="s-todo">0</div><div class="stat-lbl">To Do</div></div>
+    <div class="stat-card"><div class="stat-num stat-c-yellow" id="s-prog">0</div><div class="stat-lbl">In Progress</div></div>
+    <div class="stat-card"><div class="stat-num stat-c-green" id="s-done">0</div><div class="stat-lbl">Completed</div></div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterTasks('all',this)">All</button>
+    <button class="filter-btn" onclick="filterTasks('high',this)">🔴 High Priority</button>
+    <button class="filter-btn" onclick="filterTasks('medium',this)">🟡 Medium</button>
+    <button class="filter-btn" onclick="filterTasks('low',this)">🟢 Low</button>
+  </div>
+
+  <div class="board">
+    <div class="column" id="col-todo" ondragover="onDragOver(event,'todo')" ondrop="onDrop(event,'todo')" ondragleave="onDragLeave(event)">
+      <div class="col-header"><div class="col-title"><div class="col-dot dot-red"></div>To Do</div><span class="col-count" id="cnt-todo">0</span></div>
+      <div id="tasks-todo"></div>
+      <div class="drop-zone">Drop here</div>
+    </div>
+    <div class="column" id="col-progress" ondragover="onDragOver(event,'progress')" ondrop="onDrop(event,'progress')" ondragleave="onDragLeave(event)">
+      <div class="col-header"><div class="col-title"><div class="col-dot dot-yellow"></div>In Progress</div><span class="col-count" id="cnt-progress">0</span></div>
+      <div id="tasks-progress"></div>
+      <div class="drop-zone">Drop here</div>
+    </div>
+    <div class="column" id="col-done" ondragover="onDragOver(event,'done')" ondrop="onDrop(event,'done')" ondragleave="onDragLeave(event)">
+      <div class="col-header"><div class="col-title"><div class="col-dot dot-green"></div>Done</div><span class="col-count" id="cnt-done">0</span></div>
+      <div id="tasks-done"></div>
+      <div class="drop-zone">Drop here</div>
+    </div>
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">➕ Add New Task</h3>
+    <div class="form-group"><label for="f-title">Task Title *</label><input id="f-title" placeholder="Enter task title..." /></div>
+    <div class="form-group"><label for="f-desc">Description</label><textarea id="f-desc" rows="2" placeholder="Brief description..."></textarea></div>
+    <div class="form-row-grid">
+      <div class="form-group"><label for="f-priority">Priority</label>
+        <select id="f-priority" title="Task Priority"><option value="high">🔴 High</option><option value="medium" selected>🟡 Medium</option><option value="low">🟢 Low</option></select>
+      </div>
+      <div class="form-group"><label for="f-tag">Category</label>
+        <select id="f-tag" title="Task Category"><option>Development</option><option>Design</option><option>Testing</option><option>Research</option><option>DevOps</option></select>
+      </div>
+    </div>
+    <div class="form-group"><label for="f-due">Due Date</label><input id="f-due" type="date" title="Due Date"/></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTask()"><i class="fas fa-save"></i> Save Task</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
